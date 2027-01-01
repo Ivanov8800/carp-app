@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CARP-APP">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
 <title>CARP-APP</title>
 <style>
 :root{--f:#0b3d4a;--s:#12596a;--o:#ffd166;--t:#fff8e7;color-scheme:dark}
@@ -104,10 +106,40 @@ summary{font-weight:bold;padding:10px 0}
 .pellicola{display:block;width:100%;margin:12px 0;padding:22px 10px;border-radius:6px;color:#ffb21a;text-align:center;background:repeating-linear-gradient(90deg,#fdfaf0 0 10px,transparent 10px 22px) 6px 7px/100% 9px no-repeat,repeating-linear-gradient(90deg,#fdfaf0 0 10px,transparent 10px 22px) 6px calc(100% - 7px)/100% 9px no-repeat,#1c130d}
 .pose{display:flex;gap:5px;justify-content:center;margin-bottom:8px}.pose>span{flex:1;max-width:72px;height:54px;border-radius:4px;background:#5a3a1e center/cover;font-size:2rem;line-height:54px}
 .pellicola b{font:1.3rem "Courier New",monospace;letter-spacing:1px}.pellicola small{display:block;color:#fff}
+input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:52px}
+label[for$=data]::after{content:" 📅"}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#111;z-index:9}
+#mus{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:9;width:46px;height:46px;border-radius:50%;padding:0;margin:0}
+#mus.on{background:#ff3b30}
+.stampa img{aspect-ratio:auto;object-fit:contain;height:auto;max-height:62vh;background:#000}
+.provini img{object-fit:contain;background:#000}
+.fiume{display:block;width:100%;background:#8fd16a;border:4px solid #111;border-radius:14px;margin:10px 0}
+.bacheca{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border:4px solid #111;border-radius:12px;background:#a8672f repeating-linear-gradient(0deg,#0003 0 3px,transparent 3px 46px)}
+.bacheca button{margin:0;border-radius:16px;padding:8px;background:#fff8e7;font-size:.85rem}.bacheca button:last-child{grid-column:1/-1;justify-self:center;width:60%}
+.bacheca svg{width:100%;max-width:130px}.bacheca .no svg{filter:brightness(0) opacity(.35)}
+.medaglione{width:230px;animation:cade .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cade{from{transform:translateY(-90vh) rotate(-200deg)}}
+.m2 .gira{transform-origin:60px 62px;animation:gira .5s linear infinite}
+.m4{animation:cade .9s,luccica 1s .9s ease-in-out infinite alternate}@keyframes luccica{to{filter:drop-shadow(0 0 30px #ffd700) brightness(1.25)}}
+.trema{animation:tremaTutto .15s linear 12}@keyframes tremaTutto{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+header{padding:0 46px;gap:6px}header svg{width:52px}h1{font-size:2.1rem;white-space:nowrap;letter-spacing:1px}
+.fiume text{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.cartella{background:#ffd000;border:4px solid #111;border-radius:6px 22px 8px 8px;box-shadow:6px 6px 0 #111;margin:16px 0;padding:0 10px}
+.cartella>summary{font-size:1.15rem;padding:14px 4px}.riga{background:#fff;border:3px solid #111;border-radius:10px;margin:8px 0;padding:0 10px}
+.cartella summary small{display:block;font-weight:normal;font-size:.85rem}
+#chi,#info{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:9;width:46px;height:46px;border-radius:50%;padding:0;margin:0}
+#ciao{position:fixed;inset:0;z-index:15;overflow-y:auto;display:flex;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:#ffe14d radial-gradient(#0002 2px,transparent 2.5px) 0 0/14px 14px}
+#ciao>.s{margin:auto;max-width:420px;width:100%}#ciao h2{margin-top:0}
+#tuffo{position:fixed;inset:0;z-index:16;overflow:hidden;text-align:center}
+#tuffo .piombo{position:absolute;left:50%;top:45%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#333;border:3px solid #111;animation:lancio .55s cubic-bezier(.4,-.6,.7,1) both}
+@keyframes lancio{from{transform:translate(-55vw,30vh)}to{transform:none}}
+#tuffo .splash{position:absolute;left:0;right:0;top:36%;opacity:0;animation:appari .3s .5s forwards}@keyframes appari{to{opacity:1}}
+#tuffo .acqua{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#7fd4f5,#0e5566);animation:sale2 .6s .7s ease-in forwards}@keyframes sale2{to{height:100%}}
+#tuffo.via{transition:opacity .35s;opacity:0}
 </style>
 </head>
 <body>
-<main><header><svg viewBox="0 0 100 100" role="img" aria-label="Logo CARP-APP"><circle cx="50" cy="50" r="47" fill="#12596a" stroke="#ffd166" stroke-width="5"/><path d="M14 72q9-7 18 0t18 0 18 0 18 0" fill="none" stroke="#7fd4f5" stroke-width="4"/><g transform="rotate(-18 50 45)"><path d="M32 45L15 30q6 15 0 30Z" fill="#c9702a"/><ellipse cx="54" cy="45" rx="27" ry="16" fill="#ffd166"/><circle cx="69" cy="40" r="4" fill="#0b3d4a"/><path d="M80 49q-2 9-10 8" fill="none" stroke="#c9702a" stroke-width="3"/></g></svg><div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:8px"><h1>CARP-APP</h1><span style="color:#111;font-size:.85rem;font-weight:bold">@il clan dei carpisti</span></div></header><div id="lago"></div><div id="v"></div></main>
+<main><button id="mus" aria-label="Musica di sottofondo">🎵</button><button id="info" onclick="benvenuto()" aria-label="Informazioni">ℹ️</button><header><svg viewBox="0 0 100 100" role="img" aria-label="Logo CARP-APP"><circle cx="50" cy="50" r="47" fill="#12596a" stroke="#ffd166" stroke-width="5"/><path d="M14 72q9-7 18 0t18 0 18 0 18 0" fill="none" stroke="#7fd4f5" stroke-width="4"/><g transform="rotate(-18 50 45)"><path d="M32 45L15 30q6 15 0 30Z" fill="#c9702a"/><ellipse cx="54" cy="45" rx="27" ry="16" fill="#ffd166"/><circle cx="69" cy="40" r="4" fill="#0b3d4a"/><path d="M80 49q-2 9-10 8" fill="none" stroke="#c9702a" stroke-width="3"/></g></svg><div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:8px"><h1>CARP-APP</h1><span style="color:#111;font-size:.85rem;font-weight:bold">@il clan dei carpisti</span></div></header><div id="lago"></div><div id="v"></div></main>
 <nav id="nav"></nav>
 <script>const $=id=>document.getElementById(id);
 const PUNTI={'Carpa regina':2,'Carpa a specchi':4,'Amur':5,'Siluro':1,'Nessuna cattura':0};
@@ -161,12 +193,108 @@ function finestra(html,pioggia,classe){
   if($('festa'))$('festa').remove();
   const d=document.createElement('div');d.id='festa';
   d.innerHTML=Array.from({length:18},()=>`<i class="${classe}" style="left:${Math.random()*90}%;top:${classe==='a4'||classe==='a6'?Math.random()*80+'%':''};animation-delay:${-Math.random()*3}s">${[...pioggia][Math.random()*[...pioggia].length|0]}</i>`).join('')+html+'<button>Avanti</button>';
-  document.body.append(d);return d.querySelector('button');
+  document.body.append(d);return [...d.querySelectorAll('button')].pop();
+}
+const COLORI=['#8fd16a','#ff8fa3','#7fd4f5','#c7a26b','#ffd166','#b79cff','#4fb3a5'];
+function medaglia(i,classe=''){
+  const p=(c,x,y,w)=>pesce(c).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*70/120}" `);
+  const k='stroke="#111" stroke-width="3"';
+  const disegno=[
+    `<path d="M62 62q30-14 40 8q-14-6-18 6q-6 8-22-2" fill="#2f5d3a" ${k}/><circle cx="48" cy="62" r="22" fill="#2f5d3a" ${k}/><circle cx="42" cy="54" r="7" fill="#fff"/><circle cx="43" cy="55" r="3.5"/><circle cx="34" cy="72" r="9" fill="#ff5fa2" ${k}/><circle cx="29" cy="78" r="5" fill="none" ${k}/>`,
+    p('#e8a33d',14,36,84)+[[92,44,'#e0342b'],[98,62,'#ffd000'],[84,84,'#3aa655'],[34,90,'#e0342b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" ${k}/>`).join(''),
+    `<g class="gira"><circle cx="60" cy="62" r="30" fill="#cfd5dd" ${k}/><circle cx="60" cy="62" r="9" fill="#555"/><path d="M60 32v60M30 62h60M39 41l42 42M81 41l-42 42" ${k}/></g><path d="M60 62l34 18" ${k}/><circle cx="96" cy="81" r="8" fill="#e0342b" ${k}/><g fill="#fff" ${k}><circle cx="32" cy="28" r="8"/><circle cx="45" cy="21" r="10"/></g>`,
+    `<path d="M22 96V40M32 98V55M96 98V48M87 96V62" stroke="#2f7d32" stroke-width="5"/>`+p('#c7d36f',14,34,90)+`<path d="M24 40L98 58" ${k}/><circle cx="82" cy="54" r="8" fill="#111"/>`,
+    p('#ffd000',14,28,90)+`<path d="M60 82q-20-14-34 6q18 10 34-2q16 12 34 2q-14-20-34-6" fill="#b8860b" ${k}/>`,
+    p('#f08a5d',14,44,90)+`<path d="M58 48L54 20l14 12 10-18 10 18 14-12-4 28z" fill="#ffd000" ${k}/><path d="M26 96L44 60" ${k}/><circle cx="46" cy="56" r="7" fill="#b79cff" ${k}/>`,
+    `<path d="M40 88q-6-52 24-56q26-2 26 18q0 14-22 12q-10 4-4 26z" fill="#3f8f5f" ${k}/><circle cx="70" cy="44" r="7" fill="#fff" ${k}/><circle cx="72" cy="45" r="3"/><path d="M68 57l6 7 5-8 6 6" fill="#fff" ${k}/><path d="M14 88q11-10 23 0t23 0 23 0 23 0v8q-46 30-92 0z" fill="#1d8cf8" ${k}/>`][i];
+  return `<svg class="${classe}" viewBox="0 0 120 120" role="img" aria-label="${NOMI[i]}"><circle cx="60" cy="60" r="56" fill="#ffd000" ${k}/><circle cx="60" cy="60" r="47" fill="${COLORI[i]}" ${k}/>${disegno}</svg>`;
+}
+function conquistato(i,a=questAnno()){
+  let t=0;for(const v of voci.filter(v=>anno(v)===a).sort((x,y)=>x.data.localeCompare(y.data))){t+=pt(v);if(t>=SOGLIE[i])return v.data}
+  return '';
 }
 function premio(i){
-  finestra(`<div class="ic g${i}">${ICONE[i]}</div><p>Nuovo premio!<br><b>${NOMI[i]}</b></p>`,PIOGGIA[i],'a'+i).onclick=()=>$('festa').remove();
+  const data=conquistato(i);
+  finestra(`${medaglia(i,'medaglione m'+i)}<div class="splash">SBAM!</div><p><b>${NOMI[i]}</b><br>${data?'Conquistato il '+quando(data):''}</p><button id="vanta">Condividi</button>`,PIOGGIA[i],'a'+i).onclick=()=>$('festa').remove();
+  const b=$('vanta');
+  if(b)b.onclick=async()=>{
+    const text=`🏅 Ho conquistato il premio "${NOMI[i]}" (${SOGLIE[i]} punti) su CARP-APP! @il clan dei carpisti`;
+    if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+    if(!open('https://wa.me/?text='+encodeURIComponent(text),'_blank'))avviso('Copia questo messaggio e incollalo su WhatsApp:<br><br>'+pulito(text));
+  };
+  if(i===6&&$('festa'))$('festa').classList.add('trema');
   brano(i);
 }
+const aperte=new Set();
+function ricorda(d){d.open?aperte.add(d.dataset.k):aperte.delete(d.dataset.k)}
+const cassetto=(k,classe,titolo,dentro)=>`<details class="${classe}" data-k="${k}" ${aperte.has(k)?'open':''} ontoggle="ricorda(this)"><summary>${titolo}</summary>${dentro}</details>`;
+function cartelle(){
+  const m=new Map();
+  for(const v of voci){const k=anno(v)+'-'+(+v.data.slice(5,7)<7?1:2);if(!m.has(k))m.set(k,[]);m.get(k).push(v)}
+  return [...m].map(([k,l])=>{
+    const [a,sem]=k.split('-');
+    return cassetto(k,'cartella',`📁 ${sem==='1'?'Gennaio - Giugno':'Luglio - Dicembre'} ${a}<small>${l.filter(v=>v.n).length} catture · ${l.reduce((t,v)=>t+pt(v),0)} punti</small>`,
+      l.map(v=>cassetto('v'+v.id,'riga',`${v.n?'n. '+v.n+' · ':''}${pulito(v.specie)}${v.peso?' '+pulito(v.peso)+' kg':''}<small>${quando(v.data)}</small>`,scheda_(v))).join(''));
+  }).join('');
+}
+function benvenuto(){
+  if($('ciao'))return;
+  const d=document.createElement('div');d.id='ciao';
+  d.innerHTML=`<div class="s"><h2>🎣 Benvenuto in CARP-APP!</h2>
+  <p><b>Cosa fa:</b> segni sessioni, pasturazioni e catture con foto, guardi le statistiche e conquisti i premi lungo il fiume.</p>
+  <p>🔒 <b>I tuoi dati restano sul tuo telefono.</b> L’app non li raccoglie e non li invia, e non chiede registrazioni o password. Escono solo se li condividi tu o salvi una copia altrove.</p>
+  <p>💾 <b>Ricorda:</b> salva ogni tanto una copia. Se cancelli l’app o cambi telefono, senza copia perdi il diario.</p>
+  <button class="pieno" id="pesca">SI PESCA! 🎣</button></div>`;
+  document.body.append(d);$('pesca').onclick=tuffo;
+}
+function tuffo(){
+  try{localStorage.setItem('benvenuto','1')}catch{}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return $('ciao').remove();
+  const t=document.createElement('div');t.id='tuffo';
+  t.innerHTML='<div class="piombo"></div><div class="splash">SPLASH!</div><div class="acqua"></div>';
+  document.body.append(t);$('pesca').disabled=true;
+  tono(900,.4,0,'sine',.1,250);tono(200,.35,.55,'sawtooth',.12,60);
+  setTimeout(()=>{$('ciao')?.remove();t.classList.add('via')},1350);
+  setTimeout(()=>t.remove(),1750);
+}
+{let visto=false;try{visto=localStorage.getItem('benvenuto')==='1'}catch{}if(!visto)benvenuto()}
+function toccaPremio(i){
+  if(quanti(punti())>i)premio(i);else avviso(`<b>${NOMI[i]}</b><br>Ti mancano ${SOGLIE[i]-punti()} punti.`);
+}
+function fiume(t){
+  const posti=SOGLIE.map((q,i)=>[i%2?215:85,120+i*85]),tappe=[[150,35],...posti],n=quanti(t);
+  const via=tappe.map(([x,y],i)=>i?`C${tappe[i-1][0]} ${y-42} ${x} ${y-42} ${x} ${y}`:`M${x} ${y}`).join('');
+  const basso=n?SOGLIE[n-1]:0,f=n<7?Math.max(0,Math.min(1,(t-basso)/(SOGLIE[n]-basso))):0;
+  const da=tappe[n],a=tappe[Math.min(n+1,7)],u=f,ym=a[1]-42,w=1-u;
+  const cx=w*w*w*da[0]+3*w*w*u*da[0]+3*w*u*u*a[0]+u*u*u*a[0],cy=w*w*w*da[1]+3*w*w*u*ym+3*w*u*u*ym+u*u*u*a[1];
+  return `<svg class="fiume" viewBox="0 0 300 670" role="img" aria-label="Fiume dei premi"><path d="${via}" fill="none" stroke="#111" stroke-width="44" stroke-linecap="round"/><path d="${via}" fill="none" stroke="#1d8cf8" stroke-width="36" stroke-linecap="round"/><path d="${via}" fill="none" stroke="#bfe8ff" stroke-width="3" stroke-dasharray="8 16"/>
+  <text x="150" y="16" text-anchor="middle" font-weight="bold">La sorgente</text>${posti.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="21" fill="${i<n?'#ffd000':'#fff'}" stroke="#111" stroke-width="4"/><text x="${x}" y="${y+6}" text-anchor="middle" font-weight="bold">${SOGLIE[i]}</text><text x="${x+(i%2?-30:30)}" y="${y+24}" text-anchor="${i%2?'end':'start'}" font-size="12" font-weight="bold">${NOMI[i]}</text>`).join('')}
+  ${pesce('#ff7a2e').replace('<svg ',`<svg x="${cx-30}" y="${cy-18}" width="60" height="35" `)}</svg>`;
+}
+function premi(t){
+  const n=quanti(t);
+  return `<div class="s" style="text-align:center"><b>${t} punti</b><br>${n<7?`Ti mancano ${SOGLIE[n]-t} punti a ${NOMI[n]}`:'Hai conquistato tutto il fiume!'}</div>${fiume(t)}<h2>La bacheca</h2>
+  <div class="bacheca">${SOGLIE.map((q,i)=>`<button class="${i<n?'':'no'}" onclick="toccaPremio(${i})">${medaglia(i)}<br>${i<n?'':'🔒 '}${NOMI[i]}</button>`).join('')}</div>`;
+}
+let musica=false,giroMusica;try{musica=localStorage.getItem('musica')==='1'}catch{}
+const RIGHE={A1:'g.a.C..e g.e.d... e.g.a..g e.d.c...',A2:'g.a.C..D E.D.C.a. g.C.E..D C.a.g...',B1:'EgCgEgCg FaCaFaC. DgbgDgbg GEDCbag.',C1:'e...g...a.....g. f...a...C.......',D1:'C.CE.EG. A.GE.C.. D.DF.FA. G..E.C..'};
+const FREQ={c:262,d:294,e:330,f:349,g:392,a:440,b:494,C:523,D:587,E:659,F:698,G:784,A:880};
+let vive=[];
+function suonaNota(f,d,t,v,tipo){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);vive.push(o)}
+function fermaMusica(){clearTimeout(giroMusica);giroMusica=null;vive.forEach(o=>{try{o.stop()}catch{}});vive=[]}
+function avviaMusica(){
+  if(giroMusica||!musica||!ac||document.hidden)return;
+  vive=[];let t=ac.currentTime+.05;
+  for(const [r,p] of [['A1',.23],['C1',.23],['A2',.2],['D1',.18],['B1',.14],['A2',.22]]){
+    [...RIGHE[r].replace(/ /g,'')].forEach((c,k)=>{if(FREQ[c])suonaNota(FREQ[c],p*2.2,t,.05,'triangle');if(k%4===0)suonaNota([131,175,196,131][(k/4)%4],p*2,t,.05,'sine');t+=p});
+  }
+  giroMusica=setTimeout(()=>{giroMusica=null;avviaMusica()},(t-ac.currentTime)*1000);
+}
+document.addEventListener('visibilitychange',()=>{document.hidden?fermaMusica():avviaMusica()});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#mus')){musica=!musica;try{localStorage.setItem('musica',musica?'1':'0')}catch{}}
+  $('mus').className=musica?'on':'';musica?avviaMusica():fermaMusica();
+});
 function festeggia(v,nuovo){
   const frasi={'Carpa regina':'Sua maestà è nel guadino!','Carpa a specchi':'Specchio delle mie brame!','Amur':'Il treno verde è arrivato!','Siluro':'Ospite coi baffoni...','Nessuna cattura':'Cappotto! Le carpe ringraziano.'};
   finestra((v.n?'<div class="splash">SPLASH!</div>':'')+pesce(v.specie==='Siluro'?'#6b6f76':v.specie==='Amur'?'#7aa857':'#e8a33d')+`<p>${frasi[v.specie]}<br>${pt(v)} punti</p>`,v.specie==='Nessuna cattura'?'🧥':'🐟💦',' ')
@@ -348,7 +476,7 @@ function riepilogo(){
     h+='<h2>Pasturazioni preventive</h2>'+(prev.map(rigaPrev).join('')||'<p>Ancora nessuna.</p>');
   }else{
     const vecchi=[...new Set(voci.map(anno))].filter(x=>x!==a).sort().reverse();
-    h+=`<div class="s">${SOGLIE.map((q,i)=>`<div>${i<n?ICONE[i]:'🔒'} ${q} punti: ${NOMI[i]}</div>`).join('')}${n<7?`<progress max="${SOGLIE[n]}" value="${t}"></progress>`:''}</div>
+    h+=premi(t)+`
     ${vecchi.map(x=>`<div class="s">🏆 Albo d’oro ${x}: ${punti(x)} punti</div>`).join('')}
     <div class="s">Siluro 1, carpa comune 2, specchi 4, amur 5. Carpe oltre 15 kg: punti doppi.</div>
     <button onclick="muto=!muto;try{localStorage.setItem('muto',muto?'1':'0')}catch{};mostra()">${muto?'🔇 Audio spento':'🔊 Audio acceso'}</button>`;
@@ -375,7 +503,7 @@ function mostra(){
       $('salva').disabled=false;
     };
   }else if(scheda==='Diario'){
-    $('v').innerHTML=bustine()+(voci.map(scheda_).join('')||'<p>Il diario è vuoto. Registra la prima cattura.</p>')+`<div class="s"><b>Copia di sicurezza</b> <button onclick="guidaCopia()" aria-label="Cos’è la copia di sicurezza?" style="width:44px;height:44px;border-radius:50%;padding:0;background:#ffe14d;font-size:1.4rem">!</button><br><button onclick="esporta()">Salva copia</button>${campo('imp','Ripristina da una copia','type="file" accept=".json"')}<button onclick="azzera()">🗑️ Azzera tutto</button></div>`;
+    $('v').innerHTML=bustine()+(cartelle()||'<p>Il diario è vuoto. Registra la prima cattura.</p>')+`<div class="s"><b>Copia di sicurezza</b> <button onclick="guidaCopia()" aria-label="Cos’è la copia di sicurezza?" style="width:44px;height:44px;border-radius:50%;padding:0;background:#ffe14d;font-size:1.4rem">!</button><br><button onclick="esporta()">Salva copia</button>${campo('imp','Ripristina da una copia','type="file" accept=".json"')}<button onclick="azzera()">🗑️ Azzera tutto</button></div>`;
     $('imp').onchange=importa;
   }else $('v').innerHTML=riepilogo();
 }
